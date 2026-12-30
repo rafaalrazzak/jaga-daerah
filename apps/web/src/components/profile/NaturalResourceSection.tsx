@@ -1,4 +1,4 @@
-import { cn } from '@almach/utils';
+import { cn } from '@rinci/utils';
 import type { NaturalResourceModule } from '@jaga-daerah/contracts';
 
 import { ExternalLink, Note, Section, Stat } from '@/components/ui/Primitives';

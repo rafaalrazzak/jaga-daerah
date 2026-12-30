@@ -173,7 +173,7 @@ Home (Landing Page)
 - **Ringkasan bahasa sederhana**: 2–3 kalimat otomatis dari data, contoh: "Dari tiap Rp100 ribu anggaran \[daerah\] tahun \[tahun\], Rp\[x\] ribu sudah direalisasikan." Dihasilkan dari rumus tetap di backend (bukan diketik manual per daerah), supaya konsisten saat cakupan diperluas ke ratusan daerah.
 - **Modul Anggaran**:
   - Total anggaran vs realisasi (angka + persentase realisasi).
-  - Grafik batang anggaran vs realisasi (komponen Chart dari almach/ui).
+  - Grafik batang anggaran vs realisasi (komponen Chart dari rinci/ui).
   - Catatan singkat apakah persentase realisasi di atas/di bawah rata-rata nasional tahun yang sama.
   - Badge status sederhana (mis. "Realisasi tinggi" / "Realisasi rendah") dengan ambang batas yang dijelaskan di halaman metodologi.
 - **Realisasi belanja menurut fungsi**: sembilan fungsi APBD tahun 2024 (pelayanan umum, ketertiban, ekonomi, lingkungan, perumahan, kesehatan, pariwisata, pendidikan, perlindungan sosial). Label tahunnya tetap 2024 walaupun pemilih tahun profil menunjuk tahun lain. Anggaran per fungsi tidak digabung dari berkas bertanggal lain.
@@ -350,13 +350,13 @@ Home (Landing Page)
 | ------------------------------- | -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | Frontend (framework)            | Astro                                                    | Halaman utama diprerender menjadi HTML statis; komponen interaktif (search dan grafik) hanya di-hydrate di bagian yang membutuhkan |
 | Styling                         | Tailwind CSS                                             | Utility-first, cepat membangun layout konsisten dan responsif                                                                      |
-| UI components                   | almach/ui (React, dipakai sebagai Astro island)          | Komponen siap pakai dan bertipe TypeScript (Select, Tabs, Chart, Table), dipasang hanya di titik interaktif                        |
+| UI components                   | rinci/ui (React, dipakai sebagai Astro island)           | Komponen siap pakai dan bertipe TypeScript (Select, Tabs, Chart, Table), dipasang hanya di titik interaktif                        |
 | Backend (framework)             | Elysia + CloudflareAdapter                               | API bertipe dengan adapter Workers; aplikasi dikompilasi dan tidak menjalankan listener Bun                                        |
 | Runtime backend                 | Cloudflare Workers                                       | API stateless berjalan di jaringan Cloudflare tanpa server yang harus dikelola                                                     |
 | Validasi data dan request       | Zod                                                      | Memvalidasi query/param/body tiap endpoint, sekaligus jadi sumber tipe TypeScript (schema-first)                                   |
 | Integrasi tipe Frontend-Backend | Package `contracts` (Zod) + tipe `App` Elysia untuk Eden | Zod tetap sumber kontrak runtime; tipe Eden hanya compile-time dan tidak ikut ke bundle browser                                    |
 | HTTP client                     | Eden Treaty + TanStack Query                             | Tipe end-to-end dari `App` Elysia; respons tetap divalidasi Zod saat runtime karena Pages dan Worker di-deploy terpisah (ADR 0002) |
-| Grafik                          | Chart dari almach/ui atau Recharts                       | Cukup untuk grafik batang anggaran dan bencana                                                                                     |
+| Grafik                          | Chart dari rinci/ui atau Recharts                        | Cukup untuk grafik batang anggaran dan bencana                                                                                     |
 | Database hasil ETL              | PostgreSQL terkelola                                     | Relasional, mendukung constraint, transaksi, indeks, versi dataset, dan query agregasi                                             |
 | ORM dan schema                  | Drizzle ORM + Drizzle Kit                                | Query bertipe, schema TypeScript, serta migration SQL yang dapat direview dan di-version-control                                   |
 | Koneksi Worker–database         | Cloudflare Hyperdrive + Drizzle `node-postgres` + `pg`   | Drizzle menjadi API akses data; `pg` hanya driver bawah untuk pooling Hyperdrive dan tidak digunakan sebagai pola repository kedua |
@@ -674,7 +674,7 @@ Drizzle ORM adalah satu-satunya data-access layer aplikasi. Schema TypeScript Dr
 
 - Pilih provider PostgreSQL terkelola yang dapat diakses Hyperdrive, lokasi region yang dekat dengan mayoritas pengguna/data, kebijakan backup, dan batas biaya.
 - Konfirmasi tahun data yang akan menjadi default serta apakah APBD memakai anggaran awal atau anggaran setelah perubahan.
-- Validasi lisensi dan stabilitas `almach/ui`; bila tidak memadai, gunakan komponen lokal sederhana tanpa menambah design system kedua.
+- Validasi lisensi dan stabilitas `rinci/ui`; bila tidak memadai, gunakan komponen lokal sederhana tanpa menambah design system kedua.
 - ~~Tentukan ambang label “realisasi tinggi/rendah”~~ Diputuskan (Milestone 6): label menyatakan posisi terhadap median nasional kabupaten/kota pada tahun yang sama (di atas / di bawah / sama dengan), bukan “tinggi/rendah”.
 - Putuskan domain final dan apakah API memakai subdomain terpisah untuk konfigurasi CORS yang jelas.
 

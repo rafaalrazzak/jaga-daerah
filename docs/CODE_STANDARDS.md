@@ -17,7 +17,7 @@ Standar ini membuat implementasi JagaDaerah konsisten, mudah diuji, dan aman dir
 apps/
   web/
     src/
-      components/       Astro or @almach/ui-based React components rendered statically (no client:*)
+      components/       Astro or @rinci/ui-based React components rendered statically (no client:*)
       islands/          Interactive React components only (hydrated with client:*)
       layouts/
       lib/              Eden API client, TanStack Query client, formatters

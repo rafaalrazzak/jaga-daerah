@@ -1,5 +1,5 @@
-import { Badge } from '@almach/ui/badge';
-import { cn } from '@almach/utils';
+import { Badge } from '@rinci/ui/badge';
+import { cn } from '@rinci/utils';
 import type { ReactNode } from 'react';
 
 import {

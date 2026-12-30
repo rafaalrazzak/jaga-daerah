@@ -1,4 +1,4 @@
-import { Button } from '@almach/ui/button';
+import { Button } from '@rinci/ui/button';
 
 import type { MapViewport } from '@/components/map/use-map-viewport';
 
