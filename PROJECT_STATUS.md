@@ -172,7 +172,7 @@ Remaining risk:
 
 ### Milestone 4 — Landing and Search Experience
 
-- Web stack: Tailwind 4, `@astrojs/react` islands, `@rinci/ui` 1.2.1 (MIT, verified on GitHub) themed with the "public ledger" palette via its semantic tokens; self-hosted fonts (Newsreader, Public Sans, IBM Plex Mono).
+- Web stack: Tailwind 4, `@astrojs/react` islands, `@rinci/ui` 1.3.0 (MIT, verified on GitHub) themed with the "public ledger" palette via its semantic tokens; self-hosted fonts (Newsreader, Public Sans, IBM Plex Mono).
 - `RegionSearch` island: `@rinci/ui` `Command` (cmdk) combobox with listbox/option semantics, arrows/Enter/Escape, TanStack Query (`queryKey` per term, abort on supersede, `retry: false`, offline via `onlineManager` paused state), TanStack Pacer debounce 275 ms, client-side validation with the shared Zod schema, states idle/typing/loading/success/empty/error(+retry)/offline, live status region, match highlighting, text typed before hydration is preserved.
 - API client: Eden Treaty via `@jaga-daerah/api/client` (`createApiTreaty`, typed with `App`; the factory lives in the API so Eden and `App` share one Elysia type copy under the isolated linker), runtime Zod parsing of responses, one `ApiError` type (api/network/timeout/invalid-response), 8 s timeout (ADR 0002).
 - Landing: hero, search, coverage figures, three static region shortcuts (`@rinci/ui` Card/Badge, rendered without JS), friendly 404 until profiles exist (Milestone 6).
