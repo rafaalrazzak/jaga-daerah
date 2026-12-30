@@ -12,7 +12,7 @@ Last updated: 18 October 2026
 - Budget (DJPK, 2024–2025, all 508 autonomous kab/kota) and disaster (BNPB, 2024–2025, 38 provinces × 9 types) publication pipeline with quality gate and atomic activation; verified end-to-end on a local database.
 - Discovery API (`/v1/provinsi`, `/v1/provinsi/:kode/daerah`, `/v1/daerah/search`) reads PostgreSQL through Hyperdrive.
 - Region reference ETL imports all 38 provinces / 514 kabupaten-kota (Kepmendagri 2025).
-- Landing page with accessible region search (Eden + TanStack Query + `@almach/ui`) calls the API with exact-origin CORS. The landing also shows a country brief (`GET /v1/terkini`): the latest BMKG earthquakes, the nowcast warning headlines, and KLH ISPU station readings with the advice text from the ISPU site. Stations are not treated as kabupaten averages. `ISPU_API_TOKEN` is a Worker secret and is not committed.
+- Landing page with accessible region search (Eden + TanStack Query + `@rinci/ui`) calls the API with exact-origin CORS. The landing also shows a country brief (`GET /v1/terkini`): the latest BMKG earthquakes, the nowcast warning headlines, and KLH ISPU station readings with the advice text from the ISPU site. Stations are not treated as kabupaten averages. `ISPU_API_TOKEN` is a Worker secret and is not committed.
 - Region profile: `GET /v1/daerah/:slug?year=` and `GET /v1/meta/status`; 514 prerendered profile pages with budget and province-level disaster modules.
 - Owner-approved additions (17 Oct 2026): national choropleth map (`GET /v1/peta/realisasi`), province locator map on profiles, LHKPN link-out section, live landing coverage, local dev stack (`bun run dev:db setup`, `bun run dev`).
 - No Cloudflare resources or PostgreSQL provider have been provisioned.
@@ -106,7 +106,7 @@ Remaining risk:
 - API: `GET /v1/daerah/:slug?year=` (default = latest year with data; `DAERAH_NOT_FOUND` / `YEAR_NOT_AVAILABLE` with available years) and `GET /v1/meta/status`; responses carry the active `dataset_version`; edge cache 1 h / 5 min.
 - Calculations: exact BigInt percent (half up; NULL for missing or zero budget), national median of kab/kota with complete data (owner-approved; PRD §24 updated: wording is "di atas/di bawah/sama dengan median", not "tinggi/rendah"), deterministic neutral Indonesian narrative.
 - Migration 0003 `data_notes`; the ETL writes a public note for each accepted BNPB discrepancy, shown on affected profiles.
-- Web: `/daerah/[slug]` prerendered for all 514 regions from `src/data/regions.json` (exported by `etl:regions --export-web`); `RegionProfile` island (TanStack Query, year select synced to `?tahun=`, loading/error/retry/offline/not-found states); `@almach/ui` Card/Badge/Alert/Skeleton/Button and lazily loaded `@almach/ui` Chart; every chart has a caption with unit and period plus a data table; NULL shown as "Data belum tersedia"/"—", never 0.
+- Web: `/daerah/[slug]` prerendered for all 514 regions from `src/data/regions.json` (exported by `etl:regions --export-web`); `RegionProfile` island (TanStack Query, year select synced to `?tahun=`, loading/error/retry/offline/not-found states); `@rinci/ui` Card/Badge/Alert/Skeleton/Button and lazily loaded `@rinci/ui` Chart; every chart has a caption with unit and period plus a data table; NULL shown as "Data belum tersedia"/"—", never 0.
 
 Evidence (17 October 2026):
 
@@ -126,7 +126,7 @@ Real data (local): Kota Bandung 2025 → 89.8%, national median 92.0% (independe
 Decisions:
 
 - Comparison uses the national median of the same year (owner approved).
-- Year select uses a native `<select>`: the `@almach/ui` Select trigger exposes only the current value as its accessible name.
+- Year select uses a native `<select>`: the `@rinci/ui` Select trigger exposes only the current value as its accessible name.
 - Profile pages are prerendered from a committed region list so builds do not depend on the API; figures load client-side, so a new dataset needs no Pages rebuild.
 
 Remaining risk:
@@ -172,10 +172,10 @@ Remaining risk:
 
 ### Milestone 4 — Landing and Search Experience
 
-- Web stack: Tailwind 4, `@astrojs/react` islands, `@almach/ui` 3.10.1 (MIT, verified on GitHub) themed with the "public ledger" palette via its semantic tokens; self-hosted fonts (Newsreader, Public Sans, IBM Plex Mono).
-- `RegionSearch` island: `@almach/ui` `Command` (cmdk) combobox with listbox/option semantics, arrows/Enter/Escape, TanStack Query (`queryKey` per term, abort on supersede, `retry: false`, offline via `onlineManager` paused state), TanStack Pacer debounce 275 ms, client-side validation with the shared Zod schema, states idle/typing/loading/success/empty/error(+retry)/offline, live status region, match highlighting, text typed before hydration is preserved.
+- Web stack: Tailwind 4, `@astrojs/react` islands, `@rinci/ui` 1.2.1 (MIT, verified on GitHub) themed with the "public ledger" palette via its semantic tokens; self-hosted fonts (Newsreader, Public Sans, IBM Plex Mono).
+- `RegionSearch` island: `@rinci/ui` `Command` (cmdk) combobox with listbox/option semantics, arrows/Enter/Escape, TanStack Query (`queryKey` per term, abort on supersede, `retry: false`, offline via `onlineManager` paused state), TanStack Pacer debounce 275 ms, client-side validation with the shared Zod schema, states idle/typing/loading/success/empty/error(+retry)/offline, live status region, match highlighting, text typed before hydration is preserved.
 - API client: Eden Treaty via `@jaga-daerah/api/client` (`createApiTreaty`, typed with `App`; the factory lives in the API so Eden and `App` share one Elysia type copy under the isolated linker), runtime Zod parsing of responses, one `ApiError` type (api/network/timeout/invalid-response), 8 s timeout (ADR 0002).
-- Landing: hero, search, coverage figures, three static region shortcuts (`@almach/ui` Card/Badge, rendered without JS), friendly 404 until profiles exist (Milestone 6).
+- Landing: hero, search, coverage figures, three static region shortcuts (`@rinci/ui` Card/Badge, rendered without JS), friendly 404 until profiles exist (Milestone 6).
 - API: exact-origin CORS (`@elysiajs/cors`, `CORS_ALLOWED_ORIGINS` var, no credentials, exposes `x-request-id`); internal alias moved to `#api/*` subpath imports; API tests use Eden Treaty.
 
 Evidence (17 October 2026):
@@ -196,13 +196,13 @@ Eden type probe: wrong query key and wrong field type both fail `astro check`
 Decisions:
 
 - Owner chose Eden Treaty for the web client after the trade-offs were laid out; runtime Zod validation kept for deploy-skew safety (ADR 0002).
-- Owner requested `@almach/ui` and TanStack; TanStack Pacer is my interpretation of "and others" for debouncing.
+- Owner requested `@rinci/ui` and TanStack; TanStack Pacer is my interpretation of "and others" for debouncing.
 - Search `limit` became optional in contracts (Eden infers inputs from schema output); defaults live in the API.
 - `react/react-in-jsx-scope` disabled in Oxlint (automatic JSX runtime).
 
 Remaining risk:
 
-- Island JS is heavy: RegionSearch 85 KB gzip + React runtime 65 KB gzip, CSS 19 KB gzip (`@almach/ui` scans its whole dist). Measure LCP/INP in Milestone 7; candidates: `client:idle`, avoiding react-aria `Button` in the island.
+- Island JS is heavy: RegionSearch 85 KB gzip + React runtime 65 KB gzip, CSS 19 KB gzip (`@rinci/ui` scans its whole dist). Measure LCP/INP in Milestone 7; candidates: `client:idle`, avoiding react-aria `Button` in the island.
 - `astro check` now type-checks API modules reachable from `app.ts`; Worker-only globals must stay in `src/index.ts`.
 - Region links lead to the 404 page until Milestone 6 adds profiles. Coverage figures are static until `/v1/meta/status` exists.
 - No CSP/security headers on Pages yet (Milestone 7); Astro's inline island scripts will need hashes.

@@ -1,5 +1,5 @@
-import { Button } from '@almach/ui/button';
-import { Command } from '@almach/ui/command';
+import { Button } from '@rinci/ui/button';
+import { Command } from '@rinci/ui/command';
 import { RegionSearchQuerySchema, SEARCH_QUERY_MIN_LENGTH } from '@jaga-daerah/contracts';
 import type { RegionSummary } from '@jaga-daerah/contracts';
 import { useDebouncedValue } from '@tanstack/react-pacer';

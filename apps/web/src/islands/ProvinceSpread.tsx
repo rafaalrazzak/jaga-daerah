@@ -1,5 +1,5 @@
-import { Button } from '@almach/ui/button';
-import { Skeleton } from '@almach/ui/skeleton';
+import { Button } from '@rinci/ui/button';
+import { Skeleton } from '@rinci/ui/skeleton';
 import { QueryClientProvider, useQuery } from '@tanstack/react-query';
 import type { QueryClient } from '@tanstack/react-query';
 import { useMemo, useState } from 'react';

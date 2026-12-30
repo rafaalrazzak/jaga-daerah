@@ -1,4 +1,4 @@
-import { cn } from '@almach/utils';
+import { cn } from '@rinci/utils';
 import type { ExpenditureFunctionModule } from '@jaga-daerah/contracts';
 
 import { Note, Section, UNAVAILABLE } from '@/components/ui/Primitives';

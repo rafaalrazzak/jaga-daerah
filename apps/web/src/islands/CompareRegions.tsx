@@ -1,4 +1,4 @@
-import { Skeleton } from '@almach/ui/skeleton';
+import { Skeleton } from '@rinci/ui/skeleton';
 import type { RegionProfile, RegionSummary } from '@jaga-daerah/contracts';
 import { QueryClientProvider, useQuery } from '@tanstack/react-query';
 import type { QueryClient } from '@tanstack/react-query';

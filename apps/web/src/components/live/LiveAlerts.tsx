@@ -1,4 +1,4 @@
-import { Alert } from '@almach/ui/alert';
+import { Alert } from '@rinci/ui/alert';
 import type {
   Earthquake,
   LiveConditions,

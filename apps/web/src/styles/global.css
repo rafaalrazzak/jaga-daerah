@@ -1,7 +1,7 @@
-@import '@almach/ui/styles';
+@import '@rinci/ui/styles';
 @import '@fontsource-variable/plus-jakarta-sans';
 
-/* JagaDaerah theme on top of @almach/ui semantic tokens: neutral paper, near-black ink, one
+/* JagaDaerah theme on top of @rinci/ui semantic tokens: neutral paper, near-black ink, one
    emerald brand green for actions and data, amber for highlights, terracotta reserved for focus.
    One typeface (Plus Jakarta Sans, OFL). Contrast on the page background: foreground 17.4:1,
    muted-foreground 7.0:1, primary 4.9:1 (white on primary 5.1:1), ink on highlight 11.9:1,
@@ -34,7 +34,7 @@
   --map-4: 163 45% 34%;
   --map-5: 170 75% 17%;
   --map-sea: 200 18% 95%;
-  /* @almach/ui status tokens, darkened so text in Alert/Badge "warning" and "success" variants
+  /* @rinci/ui status tokens, darkened so text in Alert/Badge "warning" and "success" variants
      meets 4.5:1 on the page and card backgrounds (its defaults are bright fills). */
   --success: 158 90% 26%;
   --success-foreground: 0 0% 100%;

@@ -1,5 +1,5 @@
 // Tailwind class recipes shared by the Astro components and the React islands, in the same spirit
-// as @almach/ui's `badgeVariants`: one definition per look, so a static section and an island never
+// as @rinci/ui's `badgeVariants`: one definition per look, so a static section and an island never
 // drift apart. Components in this folder are the public surface; use these strings directly only
 // for table cells and bars, where a wrapper component would add nothing.
 

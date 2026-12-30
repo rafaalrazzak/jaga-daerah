@@ -1,5 +1,5 @@
-import { Button } from '@almach/ui/button';
-import { Skeleton } from '@almach/ui/skeleton';
+import { Button } from '@rinci/ui/button';
+import { Skeleton } from '@rinci/ui/skeleton';
 import { buildExpenditureFunctionModule } from '@jaga-daerah/contracts';
 import type { ExpenditureFunctionFile } from '@jaga-daerah/contracts';
 import { QueryClientProvider, useQuery } from '@tanstack/react-query';

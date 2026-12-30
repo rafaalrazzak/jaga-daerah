@@ -66,7 +66,7 @@ milestone aktif dan buktinya.
 - Formatter Oxfmt, linter Oxlint, TypeScript strict; type check eksplisit lewat `astro check` dan
   `tsc --noEmit`.
 - Frontend: Astro (HTML statis), React islands hanya di titik yang butuh interaksi, Tailwind CSS,
-  komponen `@almach/ui`.
+  komponen `@rinci/ui`.
 - Server state frontend: TanStack Query; API client Eden Treaty dari `@jaga-daerah/api/client`,
   respons tetap divalidasi skema Zod saat runtime.
 - API: Elysia dengan `CloudflareAdapter`, dikompilasi untuk Cloudflare Workers.

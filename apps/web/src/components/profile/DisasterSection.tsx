@@ -1,5 +1,5 @@
-import { cn } from '@almach/utils';
-import { Alert } from '@almach/ui/alert';
+import { cn } from '@rinci/utils';
+import { Alert } from '@rinci/ui/alert';
 import type { DisasterModule } from '@jaga-daerah/contracts';
 
 import { Disclosure, Section, Stat, UNAVAILABLE } from '@/components/ui/Primitives';

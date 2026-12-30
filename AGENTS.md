@@ -22,7 +22,7 @@ If documentation conflicts, `PRD.md` is the product authority and this file is t
 - Monorepo and package manager: Bun workspaces with a committed `bun.lock`.
 - Formatter: Oxfmt only.
 - Linter: Oxlint only.
-- Frontend: Astro, React islands only where interaction is required, Tailwind CSS, `@almach/ui` components (React; static via Astro SSR unless interactive).
+- Frontend: Astro, React islands only where interaction is required, Tailwind CSS, `@rinci/ui` components (React; static via Astro SSR unless interactive).
 - Frontend data: TanStack Query for server state in islands (TanStack Pacer for debouncing).
 - API client: Eden Treaty from `@jaga-daerah/api/client` (typed with the API `App`), with responses still parsed by the shared Zod schemas at runtime.
 - Frontend hosting: Cloudflare Pages.

@@ -1,4 +1,4 @@
-import { cn } from '@almach/utils';
+import { cn } from '@rinci/utils';
 import type { RegionProfile, Source } from '@jaga-daerah/contracts';
 import { useState } from 'react';
 
